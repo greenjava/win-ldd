@@ -1,0 +1,14 @@
+# CMake build trees
+/build/
+/build-*/
+/cmake-build-*/
+
+# Visual Studio
+.vs/
+*.vcxproj.user
+
+# Objects and binaries
+*.obj
+*.o
+*.exe
+*.pdb

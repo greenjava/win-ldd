@@ -1,33 +1,30 @@
-#cmake version
-CMAKE_MINIMUM_REQUIRED(VERSION 3.10)
+cmake_minimum_required(VERSION 3.16...3.31)
 
-PROJECT(ldd CXX)
-
-SET(LDD_MAJOR 1)
-SET(LDD_MINOR 0)
-SET(LDD_RELEASE 0)
-#SET(LDD_NAME ldd_${LDD_MAJOR}-${LDD_MINOR})
-SET(LDD_NAME ldd)
-SET(LDD_SRC_DIR ${CMAKE_CURRENT_SOURCE_DIR}/src)
-
-SET(CMAKE_CXX_STANDARD 11)
-SET(CMAKE_CXX_STANDARD_REQUIRED ON)
-SET(CMAKE_CXX_EXTENSIONS OFF)
-
-# to distinguish between debug and release lib
-SET(CMAKE_DEBUG_POSTFIX "d")
-
-FILE(
-    GLOB_RECURSE
-    LDD_SOURCE_FILES
-    ${LDD_SRC_DIR}/*
+project(ldd
+    VERSION 1.0.0
+    DESCRIPTION "ldd for Windows: list the DLL dependencies of a PE file"
+    LANGUAGES CXX
 )
 
-ADD_EXECUTABLE(
-        ${LDD_NAME}
-        ${LDD_SOURCE_FILES}
-    )
+include(GNUInstallDirs)
 
-INSTALL( TARGETS ${LDD_NAME}
-    RUNTIME DESTINATION ${CMAKE_INSTALL_PREFIX}
+add_executable(ldd
+    src/main.cpp
+)
+
+set_target_properties(ldd PROPERTIES
+    CXX_STANDARD 11
+    CXX_STANDARD_REQUIRED ON
+    CXX_EXTENSIONS OFF
+    DEBUG_POSTFIX "d"
+)
+
+if(MSVC)
+    target_compile_options(ldd PRIVATE /W4)
+else()
+    target_compile_options(ldd PRIVATE -Wall -Wextra)
+endif()
+
+install(TARGETS ldd
+    RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
 )
