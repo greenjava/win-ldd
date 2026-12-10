@@ -1,5 +1,7 @@
 # ldd for Windows
 
+[![CI](https://github.com/greenjava/win-ldd/actions/workflows/ci.yml/badge.svg)](https://github.com/greenjava/win-ldd/actions/workflows/ci.yml)
+
 A small `ldd` for Windows: given a PE file, list the DLLs it imports and where Windows would load them from.
 
 ```
@@ -29,6 +31,11 @@ ldd FILE...
 - The resolved path is what the *current* process's DLL search order would find; it is not necessarily the DLL sitting next to the analysed file (see Limitations).
 - A file that cannot be loaded prints a message on stderr and sets a failing exit status.
 - Exit status: `0` if every file was loaded, `1` otherwise.
+
+## Download
+
+Prebuilt binaries are attached to the [releases](https://github.com/greenjava/win-ldd/releases), as `ldd-<version>-x64.zip` and `ldd-<version>-x86.zip`.
+Pick the one matching the files you want to inspect.
 
 ## Requirements
 
