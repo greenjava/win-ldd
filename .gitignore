@@ -3,6 +3,9 @@
 /build-*/
 /cmake-build-*/
 
+# Release archives built locally
+/dist/
+
 # Visual Studio
 .vs/
 *.vcxproj.user
