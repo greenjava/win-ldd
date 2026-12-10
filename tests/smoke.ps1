@@ -46,7 +46,11 @@ Check 'exit code 1 survives a later success' {
     if ($LASTEXITCODE -ne 1) { throw "exit code $LASTEXITCODE, expected 1" }
 }
 
+# Exit explicitly: pwsh inherits $LASTEXITCODE from the last native command
+# (the tool is expected to fail on purpose in some of these tests).
 if ($failed) {
-    throw "$failed smoke test(s) failed"
+    Write-Host "$failed smoke test(s) failed"
+    exit 1
 }
 Write-Host 'all smoke tests passed'
+exit 0
