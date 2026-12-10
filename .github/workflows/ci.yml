@@ -75,20 +75,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Version from tag
+      - name: Build x64
         shell: pwsh
         run: |
           $version = '${{ github.ref_name }}'.TrimStart('v')
-          "LDD_VERSION=$version" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding ascii
-
-      - name: Build x64
-        run: |
-          cmake -S . -B build-x64 -A x64 -DLDD_VERSION=$env:LDD_VERSION
+          cmake -S . -B build-x64 -A x64 "-DLDD_VERSION=$version"
           cmake --build build-x64 --config Release
 
       - name: Build x86
+        shell: pwsh
         run: |
-          cmake -S . -B build-x86 -A Win32 -DLDD_VERSION=$env:LDD_VERSION
+          $version = '${{ github.ref_name }}'.TrimStart('v')
+          cmake -S . -B build-x86 -A Win32 "-DLDD_VERSION=$version"
           cmake --build build-x86 --config Release
 
       - name: Package
